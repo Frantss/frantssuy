@@ -9,7 +9,7 @@ export default defineConfig(({ mode }) => {
     worker: {
       name,
       domains: mode === "production" ? ["frantss.uy"] : [],
-      workersDev: true,
+      workersDev: mode !== "production",
       entrypoint,
       compatibilityDate: "2026-11-04",
       compatibilityFlags: ["nodejs_compat"],

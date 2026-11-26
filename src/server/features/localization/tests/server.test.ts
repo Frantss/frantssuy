@@ -70,7 +70,6 @@ describe("server locale", () => {
 
   it.each([
     ["/cv?print=1", "en"],
-    ["/cv/", "en"],
     ["/cv-extra", "es"],
   ])("uses the correct locale for a Spanish request to %s", async (path, locale) => {
     vi.mocked(handler.fetch).mockImplementation(async () => new Response(getLocale()));
@@ -84,6 +83,35 @@ describe("server locale", () => {
 
     await expect(response.text()).resolves.toBe(locale);
     expect(response.headers.get("set-cookie")).toBeNull();
+  });
+
+  it.each([
+    ["/work/", "/work"],
+    ["/cv/", "/cv"],
+    ["/writing/?q=solid", "/writing?q=solid"],
+    ["/work///", "/work"],
+  ])("permanently redirects trailing-slash GET %s to %s", async (path, location) => {
+    const response = await server.fetch(new Request(`http://localhost${path}`), options);
+
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe(location);
+    expect(handler.fetch).not.toHaveBeenCalled();
+  });
+
+  it("does not redirect the root path, API paths, or non-GET/HEAD requests", async () => {
+    vi.mocked(handler.fetch).mockImplementation(async () => new Response("ok"));
+
+    for (const request of [
+      new Request("http://localhost/"),
+      new Request("http://localhost/api/articles/"),
+      new Request("http://localhost/work/", { method: "POST" }),
+    ]) {
+      const response = await server.fetch(request, options);
+
+      expect(response.status).toBe(200);
+    }
+
+    expect(handler.fetch).toHaveBeenCalledTimes(3);
   });
 
   it("isolates overlapping English and Spanish requests across async work", async () => {
