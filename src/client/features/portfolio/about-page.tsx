@@ -67,31 +67,6 @@ export function AboutPage() {
       </p>
       <p {...stylex.attrs(styles.paragraph)}>{m.profile_about_personal()}</p>
       <p {...stylex.attrs(styles.paragraph)}>
-        {m.about_writing_intro()}{" "}
-        <Link
-          to="/writing"
-          {...analytics_autocapture({
-            id: "nav-link",
-            destination: "/writing",
-            placement: "about",
-          })}
-        >
-          {m.about_writing_thoughts()}
-        </Link>{" "}
-        {m.about_writing_and()}{" "}
-        <Link
-          to="/writing/$slug"
-          params={{ slug: "log-001-enough-to-start" }}
-          {...analytics_autocapture({
-            id: "article-link",
-            article_slug: "log-001-enough-to-start",
-            placement: "about",
-          })}
-        >
-          {m.about_writing_portfolio()}
-        </Link>
-      </p>
-      <p {...stylex.attrs(styles.paragraph)}>
         {m.about_more()}{" "}
         <Link
           to="/work"

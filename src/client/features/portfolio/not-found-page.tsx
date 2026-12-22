@@ -4,6 +4,7 @@ import { Link, useLocation } from "@tanstack/solid-router";
 import { Show } from "solid-js";
 import { Facts } from "@/client/ui/facts";
 import { Page, PageTitle } from "@/client/ui/page";
+import { article_list } from "@/lib/articles/article-metadata";
 import { m } from "@/paraglide/messages";
 import { analytics_autocapture } from "@/client/analytics/analytics";
 
@@ -27,7 +28,7 @@ const styles = stylex.create({
 
 export function NotFoundPage() {
   const location = useLocation();
-  const inWriting = () => location().pathname.startsWith("/writing/");
+  const inWriting = () => article_list().length > 0 && location().pathname.startsWith("/writing/");
 
   return (
     <Page styles={styles.root}>

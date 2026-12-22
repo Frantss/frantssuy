@@ -127,12 +127,7 @@ export function WritingPage() {
     <ToastProvider>
       <Page>
         <PageTitle>{m.page_writing()}</PageTitle>
-        <Show
-          when={article_list().length > 0}
-          fallback={<p {...stylex.attrs(styles.empty)}>{m.writing_empty()}</p>}
-        >
-          <WritingArticles />
-        </Show>
+        <WritingArticles />
       </Page>
     </ToastProvider>
   );

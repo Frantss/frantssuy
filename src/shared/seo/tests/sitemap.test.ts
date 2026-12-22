@@ -20,8 +20,11 @@ describe("sitemap", () => {
     expect(xml).not.toContain("<lastmod>");
   });
 
-  it("serves the public pages when there are no articles", () => {
-    expect(createSitemap([]).match(/<url>/g)).toHaveLength(6);
+  it("omits the writing page when there are no articles", () => {
+    const xml = createSitemap([]);
+
+    expect(xml.match(/<url>/g)).toHaveLength(5);
+    expect(xml).not.toContain("/writing");
   });
 
   it("keeps reserved characters inside the article slug and escapes XML text", () => {

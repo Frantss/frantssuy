@@ -8,6 +8,7 @@ import { LocaleToggle } from "@/client/features/localization/locale-toggle";
 import { ThemeToggle } from "@/client/features/theme/theme-toggle";
 import { Dock } from "@/client/ui/dock";
 import { Rail } from "@/client/ui/rail";
+import { article_list } from "@/lib/articles/article-metadata";
 import { m } from "@/paraglide/messages";
 import { analytics_autocapture } from "@/client/analytics/analytics";
 import { portfolio_agents_outline } from "./portfolio.data";
@@ -25,7 +26,7 @@ const pages = [
   { to: "/education", label: m.nav_education },
   { to: "/projects", label: m.nav_projects },
   { to: "/agents", label: m.nav_agents, outline: portfolio_agents_outline },
-  { to: "/writing", label: m.nav_writing },
+  ...(article_list().length ? [{ to: "/writing", label: m.nav_writing } as const] : []),
 ] as const;
 
 type OutlineItem = { id: string; label: string };

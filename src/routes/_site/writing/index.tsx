@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/solid-router";
+import { createFileRoute, notFound } from "@tanstack/solid-router";
 import { WritingPage } from "@/client/features/portfolio/writing-page";
 import { article_likesStore } from "@/client/features/portfolio/article-likes.query";
 import {
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/_site/writing/")({
   validateSearch: article_parseSearch,
   loaderDeps: ({ search }) => search,
   loader: async ({ context, deps }) => {
-    if (!article_list().length) return;
+    if (!article_list().length) throw notFound();
     const result = await article_searchStore(context.queries, deps).fetch();
 
     await Promise.all(

@@ -8,7 +8,7 @@ export function createSitemap(articles: readonly Pick<Article, "slug">[]) {
     "/education",
     "/projects",
     "/agents",
-    "/writing",
+    ...(articles.length ? ["/writing"] : []),
     ...articles.map((article) => `/writing/${encodeURIComponent(article.slug)}`),
   ];
   const urls = paths.map((path) => {

@@ -11,7 +11,9 @@ test("searches for text typed before the app started", async ({ page }) => {
     await route.continue();
   });
 
-  await page.goto("/writing", { waitUntil: "commit" });
+  const response = await page.goto("/writing", { waitUntil: "commit" });
+
+  test.skip(response?.status() === 404, "The writing page needs at least one article");
   const search = page.getByRole("searchbox");
 
   await search.pressSequentially("log");

@@ -1,14 +1,10 @@
-import { afterEach, describe, expect, it, vi } from "vite-plus/test";
+import { afterEach, describe, expect, it } from "vite-plus/test";
 import type { JSX } from "solid-js";
 import { render } from "solid-js/web";
 import { WorkPage } from "@/client/features/portfolio/work-page";
 import { ProjectsPage } from "@/client/features/portfolio/projects-page";
-import { WritingPage } from "@/client/features/portfolio/writing-page";
 import { portfolio_bio, portfolio_jobs } from "@/client/features/portfolio/portfolio.data";
-import { article_list } from "@/lib/articles/article-metadata";
 import { setLocale } from "@/paraglide/runtime";
-
-vi.mock("@/lib/articles/article-metadata", () => ({ article_list: () => [] }));
 
 let dispose: (() => void) | undefined;
 
@@ -97,23 +93,4 @@ describe("localized portfolio", () => {
       });
     }
   });
-
-  it.each(["en", "es"] as const)(
-    "localizes the %s writing empty state without placeholder links",
-    async (locale) => {
-      await setLocale(locale, { reload: false });
-      const container = mount(() => <WritingPage />);
-
-      expect(article_list()).toEqual([]);
-      expect(container.querySelector("h1")?.textContent).toBe(
-        locale === "en" ? "Writing" : "Artículos",
-      );
-      expect(container.querySelector("p")?.textContent).toBe(
-        locale === "en"
-          ? "Still thinking of something to write."
-          : "Todavía estoy pensando qué escribir.",
-      );
-      expect(container.querySelector("ul, a")).toBeNull();
-    },
-  );
 });
