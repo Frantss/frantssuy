@@ -48,24 +48,10 @@ const styles = stylex.create({
   },
   mainName: {
     margin: 0,
-    display: "flex",
-    alignItems: "center",
-    gap: spacing.space3,
     fontSize: typography.fontTitle,
     lineHeight: typography.leadingTitle,
     fontWeight: typography.weightBold,
     letterSpacing: typography.trackingTitle,
-  },
-  // Yaade's mark is a single-color shape, so masking it lets it follow the theme.
-  mainLogo: {
-    width: dimensions.sizeTouch,
-    height: dimensions.sizeTouch,
-    flexShrink: 0,
-    backgroundColor: "currentColor",
-    maskImage: "url('/yaade-mark.webp')",
-    maskPosition: "center",
-    maskRepeat: "no-repeat",
-    maskSize: "contain",
   },
   mainDescription: {
     margin: 0,
@@ -243,7 +229,6 @@ function MainProject() {
   return (
     <article aria-labelledby="main-project-name" {...stylex.attrs(styles.main)}>
       <h3 id="main-project-name" {...stylex.attrs(styles.mainName)}>
-        <span aria-hidden="true" {...stylex.attrs(styles.mainLogo)} />
         {project().name}
       </h3>
       <p {...stylex.attrs(styles.mainDescription)}>{project().description}</p>

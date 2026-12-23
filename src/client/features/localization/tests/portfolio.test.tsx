@@ -42,9 +42,9 @@ describe("localized portfolio", () => {
       "section[aria-labelledby=featured-heading] a",
     );
 
-    expect(featuredLinks[0]?.href).toBe("https://yaade.dev/");
+    expect(featuredLinks[0]?.href).toBe("https://github.com/Frantss/eigenstate");
     expect(featuredLinks[0]?.textContent).toBe(
-      locale === "en" ? "Visit yaade.dev" : "Visitar yaade.dev",
+      locale === "en" ? "Visit github.com" : "Visitar github.com",
     );
     if (locale === "en") {
       expect(container.textContent).toContain("Product Engineer");

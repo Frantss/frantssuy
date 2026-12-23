@@ -151,10 +151,10 @@ export type Project = {
 
 export function portfolio_main_project() {
   return {
-    name: "yaade",
-    description: m.project_yaade_description(),
-    href: "https://yaade.dev",
-    kind: "product",
+    name: "eigenstate",
+    description: m.project_eigenstate_description(),
+    href: "https://github.com/Frantss/eigenstate",
+    kind: "oss",
   };
 }
 
@@ -202,6 +202,12 @@ function portfolio_other_projects(): Project[] {
       description: m.project_aegeus_description(),
       href: "https://github.com/Frantss/aegeus",
       kind: "oss",
+    },
+    {
+      name: "yaade",
+      description: m.project_yaade_description(),
+      href: "https://yaade.dev",
+      kind: "experiments",
     },
     {
       name: "tero",
