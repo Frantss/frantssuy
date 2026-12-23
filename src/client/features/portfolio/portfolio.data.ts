@@ -192,6 +192,25 @@ export function portfolio_featured_projects(): Project[] {
 function portfolio_other_projects(): Project[] {
   return [
     {
+      name: "argix",
+      description: m.project_argix_description(),
+      href: "https://github.com/Frantss/argix",
+      kind: "oss",
+    },
+    {
+      name: "aegeus",
+      description: m.project_aegeus_description(),
+      href: "https://github.com/Frantss/aegeus",
+      kind: "oss",
+    },
+    {
+      name: "tero",
+      description: m.project_tero_description(),
+      href: "https://github.com/Frantss/tero",
+      website: "https://tero.frantss.uy",
+      kind: "experiments",
+    },
+    {
       name: "frantss-herdr",
       description: m.project_frantss_herdr_description(),
       href: "https://github.com/Frantss/frantss-herdr",
