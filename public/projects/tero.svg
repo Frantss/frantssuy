@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 4 118 118" color="#1d1f1c" fill="currentColor" role="img" aria-label="Tero">
+  <style>@media (prefers-color-scheme: dark) { svg { color: #fffef3 } }</style>
+  <path fill-rule="evenodd" d="M58 22C70 20 76 14 84 14Q93 14 94 23Q102 27 104 31L93 27C86 28 87 37 86 46Q80 35 67 34Q70 31 72 20Q65 22 58 22ZM81 23Q86 14 91 23Q86 19 81 23Z"/>
+  <path d="M4 91C29 67 34 49 63 37C69 58 33 73 4 91Z"/>
+  <path d="M12 95C35 75 69 64 68 39Q78 40 85 51C80 70 61 82 41 82Q65 72 73 55C58 75 35 78 12 95Z"/>
+  <path d="M74 73Q70 84 56 89L60 106Q63 110 74 112H53L56 108 50 87Q65 81 74 73Z"/>
+</svg>

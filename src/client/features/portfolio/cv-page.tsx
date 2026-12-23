@@ -17,9 +17,8 @@ import { site } from "@/shared/seo/site";
 import {
   portfolio_bio,
   portfolio_education,
-  portfolio_featured_projects,
   portfolio_jobs,
-  portfolio_main_project,
+  portfolio_projects,
   portfolio_skills,
   profile,
   type Job,
@@ -252,7 +251,11 @@ export function CvPage() {
 
       <CvSection title={m.page_projects()}>
         <ul {...stylex.attrs(styles.projects)}>
-          <For each={[portfolio_main_project(), ...portfolio_featured_projects()]}>
+          <For
+            each={portfolio_projects().flatMap((project) =>
+              project.size === "small" ? [] : [project],
+            )}
+          >
             {(project) => (
               <CvProject name={project.name} href={project.href}>
                 {project.description}

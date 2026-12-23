@@ -1,5 +1,21 @@
 // Profile, work, and education details from LinkedIn.
 
+import type { Component } from "solid-js";
+import {
+  IconBook,
+  IconBox,
+  IconBrandReact,
+  IconDatabase,
+  IconLayoutColumns,
+  IconMarkdown,
+  IconPackage,
+  IconServer,
+  IconShieldCheck,
+  IconSparkles,
+  IconTerminal2,
+  IconTimeline,
+  type IconProps,
+} from "@tabler/icons-solidjs";
 import { m } from "@/paraglide/messages";
 
 export const profile = {
@@ -139,183 +155,143 @@ export function portfolio_jobs(): Job[] {
   ];
 }
 
-export type ProjectKind = "oss" | "client" | "experiments" | "snippets" | "archived";
+export type ProjectIcon = { favicon: string } | { glyph: Component<IconProps> };
 
-export type Project = {
-  name: string;
-  description: string;
-  href: string;
-  website?: string;
-  kind: ProjectKind;
-};
+type ProjectBase = { name: string; href: string; icon: ProjectIcon };
 
-export function portfolio_main_project() {
-  return {
-    name: "eigenstate",
-    description: m.project_eigenstate_description(),
-    href: "https://github.com/Frantss/eigenstate",
-    kind: "oss",
-  };
-}
+export type Project = ProjectBase &
+  (
+    | { size: "hero"; description: string }
+    | { size: "tall" | "wide"; summary: string; description: string }
+    | { size: "small"; summary: string }
+  );
 
-export function portfolio_featured_projects(): Project[] {
+export type OtherProject = ProjectBase & { icon: { glyph: Component<IconProps> } };
+
+const github = (repo: string) => `https://github.com/Frantss/${repo}`;
+
+// The bento grid places tiles in this order without backfilling, so the order decides the layout.
+export function portfolio_projects(): Project[] {
   return [
     {
-      name: "frantssuy",
-      description: m.project_frantssuy_description(),
-      href: "https://github.com/Frantss/frantssuy",
-      kind: "oss",
-    },
-    {
-      name: "oxform",
-      description: m.project_oxform_description(),
-      href: "https://github.com/Frantss/oxform",
-      website: "https://oxform.frantss.uy",
-      kind: "oss",
-    },
-    {
-      name: "frantss-skills",
-      description: m.project_frantss_skills_description(),
-      href: "https://github.com/Frantss/frantss-skills",
-      kind: "oss",
-    },
-    {
-      name: "calendar-tsx",
-      description: m.project_calendar_tsx_description(),
-      href: "https://github.com/Frantss/calendar-tsx",
-      website: "https://calendar-tsx.frantss.uy",
-      kind: "experiments",
-    },
-  ];
-}
-
-function portfolio_other_projects(): Project[] {
-  return [
-    {
-      name: "argix",
-      description: m.project_argix_description(),
-      href: "https://github.com/Frantss/argix",
-      kind: "oss",
-    },
-    {
-      name: "aegeus",
-      description: m.project_aegeus_description(),
-      href: "https://github.com/Frantss/aegeus",
-      kind: "oss",
-    },
-    {
-      name: "yaade",
-      description: m.project_yaade_description(),
-      href: "https://yaade.dev",
-      kind: "experiments",
+      name: "eigenstate",
+      description: m.project_eigenstate_description(),
+      href: "https://eigenstate.frantss.uy",
+      icon: { favicon: "/projects/eigenstate.svg" },
+      size: "hero",
     },
     {
       name: "tero",
+      summary: m.project_tero_summary(),
       description: m.project_tero_description(),
-      href: "https://github.com/Frantss/tero",
-      website: "https://tero.frantss.uy",
-      kind: "experiments",
+      href: "https://tero.frantss.uy",
+      icon: { favicon: "/projects/tero.svg" },
+      size: "tall",
     },
     {
-      name: "frantss-herdr",
-      description: m.project_frantss_herdr_description(),
-      href: "https://github.com/Frantss/frantss-herdr",
-      kind: "oss",
-    },
-    {
-      name: "fumadocs-theme",
-      description: m.project_fumadocs_theme_description(),
-      href: "https://github.com/Frantss/fumadocs-theme",
-      kind: "oss",
-    },
-    {
-      name: "temporal-fns",
-      description: m.project_temporal_fns_description(),
-      href: "https://github.com/Frantss/temporal-fns",
-      website: "https://temporal-fns.frantss.uy",
-      kind: "experiments",
-    },
-    {
-      name: "agents.md",
-      description: m.project_agents_md_description(),
-      href: "https://github.com/Frantss/agents.md",
-      kind: "oss",
-    },
-    {
-      name: "archy",
-      description: m.project_archy_description(),
-      href: "https://github.com/Frantss/archy",
-      kind: "experiments",
-    },
-    {
-      name: "StoreAttachment",
-      description: m.project_store_attachment_description(),
-      href: "https://gist.github.com/Frantss/7c71fa69fd8cf754a55acf4557e2111f",
-      kind: "snippets",
+      name: "argix",
+      summary: m.project_argix_summary(),
+      href: github("argix"),
+      icon: { glyph: IconTerminal2 },
+      size: "small",
     },
     {
       name: "safeish",
-      description: m.project_safeish_description(),
-      href: "https://github.com/Frantss/safeish",
-      kind: "oss",
+      summary: m.project_safeish_summary(),
+      href: github("safeish"),
+      icon: { glyph: IconShieldCheck },
+      size: "small",
     },
     {
-      name: "altereco.com.uy",
-      description: m.project_altereco_description(),
+      name: "yaade",
+      summary: m.project_yaade_summary(),
+      description: m.project_yaade_description(),
+      href: "https://yaade.dev",
+      icon: { favicon: "/projects/yaade.svg" },
+      size: "wide",
+    },
+    {
+      name: "calendar-tsx",
+      summary: m.project_calendar_tsx_summary(),
+      href: "https://calendar-tsx.frantss.uy",
+      icon: { favicon: "/projects/calendar-tsx.png" },
+      size: "small",
+    },
+    {
+      name: "temporal-fns",
+      summary: m.project_temporal_fns_summary(),
+      href: "https://temporal-fns.frantss.uy",
+      icon: { favicon: "/projects/temporal-fns.svg" },
+      size: "small",
+    },
+    {
+      name: "aegeus",
+      summary: m.project_aegeus_summary(),
+      href: github("aegeus"),
+      icon: { glyph: IconTimeline },
+      size: "small",
+    },
+    {
+      name: "frantss-skills",
+      summary: m.project_frantss_skills_summary(),
+      href: github("frantss-skills"),
+      icon: { glyph: IconSparkles },
+      size: "small",
+    },
+    {
+      name: "oxform",
+      summary: m.project_oxform_summary(),
+      description: m.project_oxform_description(),
+      href: "https://oxform.frantss.uy",
+      icon: { favicon: "/projects/oxform.svg" },
+      size: "wide",
+    },
+    {
+      name: "agents.md",
+      summary: m.project_agents_md_summary(),
+      href: github("agents.md"),
+      icon: { glyph: IconMarkdown },
+      size: "small",
+    },
+    {
+      name: "frantssuy",
+      summary: m.project_frantssuy_summary(),
+      href: github("frantssuy"),
+      icon: { favicon: "/projects/frantssuy.svg" },
+      size: "small",
+    },
+    {
+      name: "altereco",
+      summary: m.project_altereco_summary(),
       href: "https://altereco.com.uy",
-      kind: "client",
+      icon: { favicon: "/projects/altereco.png" },
+      size: "small",
     },
     {
-      name: "atenea-coffee.com",
-      description: m.project_atenea_description(),
+      name: "atenea",
+      summary: m.project_atenea_summary(),
       href: "https://atenea-coffee.com",
-      kind: "client",
-    },
-    {
-      name: "npms-lib",
-      description: m.project_npms_lib_description(),
-      href: "https://github.com/Frantss/npms-lib",
-      kind: "archived",
-    },
-    {
-      name: "react-hookful",
-      description: m.project_react_hookful_description(),
-      href: "https://github.com/Frantss/react-hookful",
-      kind: "archived",
-    },
-    {
-      name: "ruby-memcached",
-      description: m.project_ruby_memcached_description(),
-      href: "https://github.com/Frantss/ruby-memcached",
-      kind: "archived",
+      icon: { favicon: "/projects/atenea.svg" },
+      size: "small",
     },
   ];
 }
 
-const projectKinds: ProjectKind[] = ["oss", "client", "experiments", "snippets", "archived"];
-
-export function portfolio_other_project_groups() {
-  const projects = portfolio_other_projects();
-
-  return projectKinds
-    .map((kind) => ({
-      kind,
-      label: portfolio_project_kind_label(kind),
-      projects: projects.filter((project) => project.kind === kind),
-    }))
-    .filter((group) => group.projects.length > 0);
+export function portfolio_other_projects(): OtherProject[] {
+  return [
+    { name: "frantss-herdr", href: github("frantss-herdr"), icon: { glyph: IconLayoutColumns } },
+    { name: "fumadocs-theme", href: github("fumadocs-theme"), icon: { glyph: IconBook } },
+    { name: "archy", href: github("archy"), icon: { glyph: IconBox } },
+    {
+      name: "StoreAttachment",
+      href: "https://gist.github.com/Frantss/7c71fa69fd8cf754a55acf4557e2111f",
+      icon: { glyph: IconDatabase },
+    },
+    { name: "npms-lib", href: github("npms-lib"), icon: { glyph: IconPackage } },
+    { name: "react-hookful", href: github("react-hookful"), icon: { glyph: IconBrandReact } },
+    { name: "ruby-memcached", href: github("ruby-memcached"), icon: { glyph: IconServer } },
+  ];
 }
-
-function portfolio_project_kind_label(kind: ProjectKind) {
-  return {
-    oss: m.project_kind_oss,
-    client: m.project_kind_client,
-    experiments: m.project_kind_experiments,
-    snippets: m.project_kind_snippets,
-    archived: m.project_kind_archived,
-  }[kind]();
-}
-
 export function portfolio_education() {
   return [
     {

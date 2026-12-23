@@ -38,24 +38,21 @@ describe("localized portfolio", () => {
     ));
 
     expect(container.textContent).toContain("Guildara");
-    const featuredLinks = container.querySelectorAll<HTMLAnchorElement>(
-      "section[aria-labelledby=featured-heading] a",
-    );
+    const bento = container.querySelector("#others-heading")?.closest("ul");
+    const projectLinks = bento?.querySelectorAll<HTMLAnchorElement>("li a") ?? [];
 
-    expect(featuredLinks[0]?.href).toBe("https://github.com/Frantss/eigenstate");
-    expect(featuredLinks[0]?.textContent).toBe(
-      locale === "en" ? "Visit github.com" : "Visitar github.com",
+    expect(projectLinks[0]?.href).toBe("https://eigenstate.frantss.uy/");
+    expect(projectLinks[0]?.textContent).toBe("eigenstate");
+    expect(container.querySelector("#others-heading")?.textContent).toBe(
+      locale === "en" ? "Others" : "Otros",
     );
     if (locale === "en") {
       expect(container.textContent).toContain("Product Engineer");
       expect(container.textContent).toContain("1y 8m");
-      expect(container.textContent).toContain(
-        "Form library with a framework-agnostic core and React bindings.",
-      );
+      expect(container.textContent).toContain("Framework-agnostic forms");
 
       expect(container.querySelectorAll("h1")[0]?.textContent).toBe("Work");
       expect(container.querySelectorAll("h1")[1]?.textContent).toBe("Projects");
-      expect(container.querySelector("#more-heading")?.textContent).toBe("More projects");
 
       return;
     }
@@ -63,11 +60,10 @@ describe("localized portfolio", () => {
     expect(container.textContent).toContain("Líder técnico");
     expect(container.textContent).toContain("1a 8m");
     expect(container.textContent).not.toContain("1y 8m");
-    expect(container.textContent).toContain("Biblioteca de formularios con un núcleo");
+    expect(container.textContent).toContain("Formularios independientes del framework");
     expect(container.textContent).not.toContain("Product Engineer");
     expect(container.querySelectorAll("h1")[0]?.textContent).toBe("Experiencia");
     expect(container.querySelectorAll("h1")[1]?.textContent).toBe("Proyectos");
-    expect(container.querySelector("#more-heading")?.textContent).toBe("Más proyectos");
   });
 
   it("preserves profile facts and work identities across locales", async () => {

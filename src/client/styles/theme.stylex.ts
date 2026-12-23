@@ -94,6 +94,9 @@ export const dimensions = stylex.defineVars({
   sizeDock: "3rem",
   sizeToast: "24rem",
   sizeTooltip: "32ch",
+  sizeProjectRow: "7.5rem",
+  sizeProjectIcon: "1.5rem",
+  sizeProjectIconLarge: "3rem",
 });
 
 export const borders = stylex.defineVars({
